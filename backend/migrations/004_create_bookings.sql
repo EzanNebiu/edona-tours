@@ -1,0 +1,28 @@
+-- migrations/004_create_bookings.sql
+CREATE TABLE IF NOT EXISTS bookings (
+  id                    INT AUTO_INCREMENT PRIMARY KEY,
+  booking_ref           VARCHAR(20) UNIQUE NOT NULL,
+  offer_id              INT NOT NULL,
+  customer_name         VARCHAR(255) NOT NULL,
+  customer_email        VARCHAR(255) NOT NULL,
+  customer_phone        VARCHAR(50),
+  num_adults            INT NOT NULL DEFAULT 1,
+  num_children          INT NOT NULL DEFAULT 0,
+  travel_date           DATE NOT NULL,
+  special_requests      TEXT,
+  unit_price            DECIMAL(10,2) NOT NULL,
+  total_amount          DECIMAL(10,2) NOT NULL,
+  currency              VARCHAR(3) NOT NULL DEFAULT 'EUR',
+  stripe_payment_intent VARCHAR(255),
+  stripe_customer_id    VARCHAR(255),
+  payment_status        ENUM('pending','paid','failed','refunded') DEFAULT 'pending',
+  booking_status        ENUM('pending','confirmed','cancelled') DEFAULT 'pending',
+  created_at            TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  updated_at            TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  INDEX idx_booking_ref (booking_ref),
+  INDEX idx_payment_intent (stripe_payment_intent),
+  INDEX idx_customer_email (customer_email),
+  INDEX idx_payment_status (payment_status),
+  INDEX idx_booking_status (booking_status),
+  FOREIGN KEY (offer_id) REFERENCES offers(id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;

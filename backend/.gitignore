@@ -1,0 +1,7 @@
+/vendor/
+/public/uploads/*
+!/ public/uploads/.gitkeep
+.env
+composer.lock
+.DS_Store
+*.log
